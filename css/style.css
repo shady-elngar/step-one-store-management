@@ -1,0 +1,70 @@
+h2 {
+    color: #1B1833;
+    font-weight: 900;
+    font-size: 32PX;
+}
+
+body {
+    background-color: #9dd8e2;
+}
+
+.inconsolata-custom {
+    font-family: "Inconsolata", serif;
+    font-optical-sizing: auto;
+    font-weight: 200;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+}
+
+label {
+    font-weight: 900;
+}
+
+.product h2 {
+    font-weight: 700;
+    font-size: large;
+}
+
+.product span {
+    font-weight: 700;
+    color: #6A80B9;
+}
+
+.product img {
+    object-fit: contain;
+    height: 160px;
+}
+
+#addBtn {
+    background-color: #7d45e4;
+    color: white;
+    border: none;
+    font-weight: 500;
+}
+
+#delbt {
+    background-color: #F6C794;
+    border: none;
+    color: black;
+}
+
+#setEditBtn {
+    background-color: #2f97f8;
+    border: none;
+}
+
+#editBtn {
+    background-color: #441752;
+    border: none;
+}
+
+.product {
+    transition: all 0.5s ease-in;
+    cursor: pointer;
+    background-color: white;
+    border-radius: 20px;
+}
+
+.product:hover {
+    box-shadow: 10px 10px 5px 0px rgba(0, 0, 0, 0.75);
+}

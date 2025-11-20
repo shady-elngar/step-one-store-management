@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap" rel="stylesheet">
+</head>
+
+<body class="inconsolata-custom">
+    <h2 class="text-center mb-5 mt-4">Step-one Store Mangement</h2>
+    <div class="w-75 m-auto">
+        <div id="formWarning" class="alert alert-danger text-center d-none"><small>You Must Full All Inputs</small></div>
+        <div class="mb-2">
+            <label for="productName" class="form-label">product Name</label>
+            <input type="text" oninput="cheackInput(this)" class="form-control" id="productName">
+            <div class="alert warning alert-danger mt-1 py-2 d-none">you must start with capital chart</div>
+        </div>
+        <div class="mb-2">
+            <label for="productPrice" class="form-label">product Price</label>
+            <input type="number" oninput="cheackInput(this)" class="form-control" id="productPrice">
+            <div class="alert warning alert-danger mt-1 py-2 d-none">It must between 1 : 100000</div>
+
+        </div>
+        <div class="mb-2">
+            <label for="productCategory" class="form-label">product Category</label>
+            <input type="text" oninput="cheackInput(this)" class="form-control" id="productCategory">
+            <div class="alert warning alert-danger mt-1 py-2 d-none">It must be mob or elec or watches</div>
+
+        </div>
+        <div class="mb-2">
+            <label for="productDesc" class="form-label">Number of Units</label>
+            <input type="number" oninput="cheackInput(this)" class="form-control" id="productDesc">
+            <div class="alert warning alert-danger mt-1 py-2 d-none">At least 1</div>
+
+        </div>
+        <div class="mb-2">
+            <label for="productImage" class="form-label">product Image</label>
+            <input type="file" class="form-control" id="productImage">
+        </div>
+        <button id="addBtn" class="btn mt-3 ">Add Proudect</button>
+        <button id="editBtn" class="btn btn-success d-none mt-3">Edit Proudect</button>
+        <input type="text" class="form-control mt-4" placeholder="Search by Name....." id="searchBar">
+
+    </div>
+    <div class="container mt-5">
+        <div id="rowData" class="row">
+
+        </div>
+    </div>
+
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/code.jquery.com_jquery-3.7.0.min.js"></script>
+    <script src="js/unpkg.com_@popperjs_core@2.11.8_dist_umd_popper.min.js"></script>
+    <!-- <script src="jquery.min.js"></script> -->
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
