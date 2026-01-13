@@ -1,165 +1,139 @@
-let nameInput = document.getElementById("productName")
-let priceInput = document.getElementById("productPrice")
-let categInput = document.getElementById("productCategory")
-let descInput = document.getElementById("productDesc")
-let imgInput = document.getElementById("productImage")
-let addButton = document.getElementById("addBtn")
-let editButton = document.getElementById("editBtn")
-let deletBtn = document.getElementById("delbt")
-let searchBar = document.getElementById("searchBar")
-let formWarning = document.getElementById("formWarning")
-let productContainer = []
-let updatedIndex;
-if (localStorage.getItem("productes") !== null) {
-    productContainer = JSON.parse(localStorage.getItem("productes"))
-    display()
-}
-addButton.addEventListener("click", addProduct)
+let nameInput = document.getElementById("productName");
+let priceInput = document.getElementById("productPrice");
+let categInput = document.getElementById("productCategory");
+let descInput = document.getElementById("productDesc");
+let imgInput = document.getElementById("productImage");
 
-function addProduct() {
+let addButton = document.getElementById("addBtn");
+let editButton = document.getElementById("editBtn");
+let searchBar = document.getElementById("searchBar");
+let formWarning = document.getElementById("formWarning");
+
+let productContainer = [];
+let updatedIndex = null;
+let currentImage = "";
+
+if (localStorage.getItem("productes")) {
+  productContainer = JSON.parse(localStorage.getItem("productes"));
+  display();
+}
+
+imgInput.addEventListener("change", function () {
+  const file = imgInput.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function () {
+      currentImage = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+addButton.addEventListener("click", function () {
+  if (
+    nameInput.value &&
+    priceInput.value &&
+    categInput.value &&
+    descInput.value &&
+    currentImage
+  ) {
     let product = {
-        name: nameInput.value,
-        price: priceInput.value,
-        categ: categInput.value,
-        desc: descInput.value,
-        img: `images/${ imgInput.files[0]?.name}`
-    }
+      name: nameInput.value,
+      price: priceInput.value,
+      categ: categInput.value,
+      desc: descInput.value,
+      img: currentImage
+    };
 
-    if (nameInput.value && priceInput.value && categInput.value && descInput.value !== null) {
-        productContainer.push(product)
-        localStorage.setItem("productes", JSON.stringify(productContainer))
-        clearProduct()
-        display()
-        formWarning.classList.add("d-none")
-        formWarning.classList.remove("d-block")
+    productContainer.push(product);
+    localStorage.setItem("productes", JSON.stringify(productContainer));
 
-    } else {
-
-        formWarning.classList.remove("d-none")
-        formWarning.classList.add("d-block")
-
-    }
-
-
-}
+    clearForm();
+    display();
+    formWarning.classList.add("d-none");
+  } else {
+    formWarning.classList.remove("d-none");
+  }
+});
 
 function display() {
-    let cartona = ``
-    for (let i = 0; i < productContainer.length; i++) {
-        cartona += `<div class="col-md-2 mt-2">
-                <div class="product p-2">
-                    <img class="w-100" src="${productContainer[i].img}" alt="phone">
-                  <div class="py-2">
-                    <h2 class="h4 mt-2">${productContainer[i].name}</h2>
-                    <h5>Price : <span>${productContainer[i].price}</span></h5>
-                    <h5>Cate : <span>${productContainer[i].categ}</span></h5>
-                    <h5>Units :<span> ${productContainer[i].desc}</span></h5>
-                    <button onclick="deletProduct(${i})" id="delbt" class="btn btn-danger w-100 py-0 mb-2">Delete <i class="fa-regular fa-trash-can"></i></button>
-                    <button onclick="setForEdit(${i})" id="setEditBtn" class="btn btn-warning w-100 py-0">Edit <i class="fa-solid fa-pen"></i></button>
-                  </div>
-                </div>
-            </div>`
-    }
-
-    document.getElementById("rowData").innerHTML = cartona
+  drawProducts(productContainer);
 }
 
-function clearProduct() {
-    nameInput.value = null
-    priceInput.value = null
-    categInput.value = null
-    descInput.value = null
-    imgInput.value = null
+function drawProducts(list) {
+  let proBox = "";
+
+  for (let i = 0; i < list.length; i++) {
+    proBox += `
+      <div class="col-md-2 mt-2">
+        <div class="product p-2">
+          <img class="w-100" src="${list[i].img}">
+          <div class="py-2">
+            <h4>${list[i].name}</h4>
+            <h6>Price: ${list[i].price}</h6>
+            <h6>Category: ${list[i].categ}</h6>
+            <h6>Units: ${list[i].desc}</h6>
+            <button onclick="deleteProduct(${i})" class="btn btn-danger w-100 mb-1">Delete</button>
+            <button onclick="setForEdit(${i})" class="btn btn-warning w-100">Edit</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  document.getElementById("rowData").innerHTML = proBox;
 }
 
-function deletProduct(deletedIndex) {
-    productContainer.splice(deletedIndex, 1)
-    display()
-    localStorage.setItem("productes", JSON.stringify(productContainer))
+function clearForm() {
+  nameInput.value = "";
+  priceInput.value = "";
+  categInput.value = "";
+  descInput.value = "";
+  imgInput.value = "";
+  currentImage = "";
+
+  editButton.classList.add("d-none");
+  addButton.classList.remove("d-none");
 }
 
-function setForEdit(editIndex) {
-    updatedIndex = editIndex
-    for (let i = 0; i < productContainer.length; i++) {
-        nameInput.value = productContainer[editIndex].name
-        priceInput.value = productContainer[editIndex].price
-        categInput.value = productContainer[editIndex].categ
-        descInput.value = productContainer[editIndex].desc
-            // imgInput.files[0].name = productContainer[editIndex].img
-    }
-    editButton.classList.remove("d-none")
-    addButton.classList.add("d-none")
-}
-editButton.addEventListener("click", function() {
-    updateProduct(updatedIndex)
-})
-
-function updateProduct(updatedIndex) {
-    for (let i = 0; i < productContainer.length; i++) {
-        productContainer[updatedIndex].name = nameInput.value
-        productContainer[updatedIndex].price = priceInput.value
-        productContainer[updatedIndex].categ = categInput.value
-        productContainer[updatedIndex].desc = descInput.value
-            // productContainer[updatedIndex].img = imgInput.files[0].name
-    }
-    localStorage.setItem("productes", JSON.stringify(productContainer))
-    clearProduct()
-    display()
-    editButton.classList.add("d-none")
-    addButton.classList.remove("d-none")
-
+function deleteProduct(index) {
+  productContainer.splice(index, 1);
+  localStorage.setItem("productes", JSON.stringify(productContainer));
+  display();
 }
 
-function search() {
-    let box = ``;
-    let term = searchBar.value
-    for (let i = 0; i < productContainer.length; i++) {
-        if (productContainer[i].name.toLowerCase().includes(term.toLowerCase())) {
-            box += `<div class="col-md-2 mt-2">
-            <div class="product p-3">
-                <img class="w-100" src="${productContainer[i].img}" alt="phone">
-              <div class="py-2">
-                <h2 class="h4 mt-2">${productContainer[i].name}</h2>
-                <h5>Price : <span>${productContainer[i].price}</span></h5>
-                <h5>Cate : <span>${productContainer[i].categ}</span></h5>
-                <h5>Units :<span> ${productContainer[i].desc}</span></h5>
-                <button onclick="deletProduct(${i})" id="delbt" class="btn btn-danger w-100 py-0 mb-2">Delete <i class="fa-regular fa-trash-can"></i></button>
-                <button onclick="setForEdit(${i})" id="setEditBtn" class="btn btn-warning w-100 py-0">Edit <i class="fa-solid fa-pen"></i></button>
-              </div>
-            </div>
-        </div>`
+function setForEdit(index) {
+  updatedIndex = index;
 
-        }
+  nameInput.value = productContainer[index].name;
+  priceInput.value = productContainer[index].price;
+  categInput.value = productContainer[index].categ;
+  descInput.value = productContainer[index].desc;
+  currentImage = productContainer[index].img;
 
-    }
-    document.getElementById("rowData").innerHTML = box
-
+  addButton.classList.add("d-none");
+  editButton.classList.remove("d-none");
 }
-searchBar.addEventListener("input", search)
+
+editButton.addEventListener("click", function () {
+  productContainer[updatedIndex].name = nameInput.value;
+  productContainer[updatedIndex].price = priceInput.value;
+  productContainer[updatedIndex].categ = categInput.value;
+  productContainer[updatedIndex].desc = descInput.value;
+  productContainer[updatedIndex].img = currentImage;
+
+  localStorage.setItem("productes", JSON.stringify(productContainer));
+  clearForm();
+  display();
+});
 
 
-function cheackInput(element) {
-    let regex = {
-        productName: /^[A-Z][a-z]{2,9}/,
-        productPrice: /[1-9][0-9][0-9]/,
-        productCategory: /(elec|mob|watches)/,
-        productDesc: /[1-9]|[0-9][0-9]|[0-9][0-9][0-9]|[0-9][0-9][0-9][0-9]/
-    }
-    if (regex[element.id].test(element.value) && element.value != null) {
+searchBar.addEventListener("input", function () {
+  let term = searchBar.value.toLowerCase();
 
-        element.classList.add("is-valid")
-        element.classList.remove("is-invalid")
-        element.nextElementSibling.classList.remove("d-block")
-        element.nextElementSibling.classList.add("d-none")
+  let filteredProducts = productContainer.filter(product =>
+    product.name.toLowerCase().includes(term)
+  );
 
-
-    } else {
-
-        element.classList.remove("is-valid")
-        element.classList.add("is-invalid")
-        element.nextElementSibling.classList.remove("d-none")
-        element.nextElementSibling.classList.add("d-block")
-
-    }
-
-}
+  drawProducts(filteredProducts);
+});
